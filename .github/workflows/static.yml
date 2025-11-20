@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MONEY.HEIST.V6.PRO</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+  :root{
+    --neon-blue: #00f0ff;
+    --neon-pink: #ff00ff;
+    --card-bg: #0f0f12;
+    --accent: #00f0ff;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Orbitron',sans-serif;
+    background:#000;
+    color:#fff;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+  }
+
+  /* Animated neon background */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(circle at 20% 25%, rgba(0,240,255,0.14) 0%, transparent 18%),
+      radial-gradient(circle at 80% 75%, rgba(255,0,255,0.12) 0%, transparent 18%),
+      linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.75));
+    z-index:-2;
+    filter:blur(30px);
+    animation: bgShift 12s ease-in-out infinite alternate;
+    opacity:0.95;
+  }
+  @keyframes bgShift{
+    0%{transform:scale(1) rotate(0deg);}
+    50%{transform:scale(1.05) rotate(6deg);}
+    100%{transform:scale(1) rotate(0deg);}
+  }
+
+  header{
+    position:fixed;left:0;right:0;top:0;
+    z-index:999;padding:18px 28px;
+    background:linear-gradient(180deg, rgba(0,0,0,0.7), rgba(0,0,0,0.45));
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid rgba(0,240,255,0.06);
+  }
+  nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+  nav h1{font-size:1.05rem;color:var(--neon-blue);letter-spacing:1px}
+  nav .links a{color:#fff;text-decoration:none;margin-left:18px;font-weight:700;opacity:0.95}
+  nav .links a:hover{color:var(--neon-blue);text-shadow:0 0 10px var(--neon-blue)}
+
+  /* HERO */
+  .hero{
+    height:88vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+    padding-top:60px;
+    background-image: url('https://i.ytimg.com/vi/X7QqOkUMWd0/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCITlwqFUdwvw_kDm9KfFF5k87Ouw');
+    background-size:cover;
+    background-position:center;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset:0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.55) 60%);
+  }
+  .hero .center{
+    position:relative;z-index:5;padding:20px;
+    max-width:1000px;
+  }
+  .hero h2{
+    color:var(--neon-blue);
+    font-size:3.2rem;
+    text-shadow:0 0 25px rgba(0,240,255,0.18), 0 0 40px rgba(255,0,255,0.08);
+    margin-bottom:12px;
+    animation: glowPulse 2.4s infinite alternate;
+  }
+  .hero p{color:#fff;margin-bottom:20px;font-size:1.15rem;opacity:0.95}
+  .hero .cta{
+    display:inline-block;padding:14px 40px;border-radius:50px;
+    background:linear-gradient(90deg,var(--neon-blue),var(--neon-pink));
+    color:#000;font-weight:800;border:none;cursor:pointer;
+    box-shadow:0 6px 30px rgba(0,240,255,0.18), inset 0 -4px 12px rgba(255,0,255,0.06);
+    transition:transform .18s ease, box-shadow .18s ease;
+    animation: ctaPulse 2s infinite alternate;
+  }
+  .hero .cta:hover{transform:translateY(-6px);box-shadow:0 18px 45px rgba(255,0,255,0.18)}
+  @keyframes ctaPulse{0%{filter:brightness(1)}50%{filter:brightness(1.08)}100%{filter:brightness(1)}}
+  @keyframes glowPulse{0%{text-shadow:0 0 10px var(--neon-blue)}50%{text-shadow:0 0 28px var(--neon-pink)}100%{text-shadow:0 0 16px var(--neon-blue)}}
+
+  /* SECTIONS */
+  section{padding:80px 18px;}
+  .wrap{max-width:1200px;margin:0 auto}
+
+  h2.section-title{font-size:2.6rem;color:var(--neon-blue);margin-bottom:24px;text-shadow:0 0 10px rgba(0,240,255,0.08)}
+
+  .info-box{
+    background: linear-gradient(180deg, rgba(20,20,20,0.8), rgba(10,10,10,0.85));
+    border:1px solid rgba(0,240,255,0.08);
+    padding:26px;border-radius:16px;color:#ddd;
+    box-shadow:0 8px 30px rgba(0,0,0,0.6);
+  }
+  .info-box h3{color:var(--neon-pink);margin-bottom:10px}
+  .info-box p{line-height:1.7;color:#e6f7ff}
+
+  .broker-box{margin-top:18px;padding:14px;border-radius:12px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,0,255,0.06)}
+  .broker-box strong{color:var(--neon-blue);display:block;margin-bottom:6px}
+  .broker-box a{color:var(--neon-blue);text-decoration:none;font-weight:700}
+  .broker-box a:hover{text-decoration:underline}
+
+  /* CARDS */
+  .card-grid{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;margin-top:26px}
+  .card{
+    width:320px;background:linear-gradient(180deg,#0b0b0d,#0f0f12);
+    border-radius:16px;padding:18px;border:1px solid rgba(0,240,255,0.06);
+    box-shadow:0 10px 40px rgba(0,0,0,0.6);
+    transition:transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s;
+    position:relative;overflow:hidden;
+  }
+  .card img{width:100%;border-radius:12px;margin-bottom:14px;display:block}
+  .card h3{color:var(--neon-blue);margin-bottom:8px}
+  .card p{color:#dfeeff;margin-bottom:12px}
+  .card .price{font-weight:800;color:#fff;margin-bottom:12px}
+  .card .buy-btn{
+    display:inline-block;padding:10px 22px;border-radius:40px;background:linear-gradient(90deg,var(--neon-pink),var(--neon-blue));
+    color:#000;font-weight:800;border:none;cursor:pointer;box-shadow:0 10px 30px rgba(255,0,255,0.08);
+    transition:transform .18s, box-shadow .18s;
+    animation:buyGlow 2s infinite alternate;
+  }
+  .card:hover{transform:translateY(-10px);box-shadow:0 20px 70px rgba(0,240,255,0.06)}
+  .card .buy-btn:hover{transform:translateY(-6px);box-shadow:0 28px 80px rgba(255,0,255,0.12)}
+  @keyframes buyGlow{0%{filter:brightness(1)}50%{filter:brightness(1.08)}100%{filter:brightness(1)}}
+
+  /* RESULTS carousel-like grid */
+  .results-grid{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:12px}
+  .result{
+    width:260px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,240,255,0.06);
+    background:linear-gradient(180deg,#09090a,#0f0f12);box-shadow:0 8px 30px rgba(0,0,0,0.6);
+  }
+  .result img{width:100%;display:block}
+
+  /* PAYMENT area */
+  .payment-grid{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+  .pay-card{
+    width:140px;height:140px;border-radius:12px;background:#0b0b0d;border:1px solid rgba(0,240,255,0.06);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;cursor:pointer;
+    transition:transform .18s, box-shadow .18s;
+  }
+  .pay-card i{font-size:30px;color:var(--neon-blue);margin-bottom:8px}
+  .pay-card:hover{transform:translateY(-6px);box-shadow:0 18px 60px rgba(0,240,255,0.06)}
+
+  /* floating icons */
+  .floating-left, .floating-right{
+    position:fixed;bottom:24px;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    z-index:9999;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,0.6);
+    transition:transform .18s, box-shadow .18s;
+    background:#fff;
+  }
+  .floating-left{left:22px}
+  .floating-left i{color:#000;font-size:28px}
+  .floating-left:hover{transform:scale(1.08);box-shadow:0 20px 60px rgba(255,0,255,0.12)}
+  .floating-right{right:22px;background:linear-gradient(120deg,#25D366,#17b152)}
+  .floating-right i{color:#fff;font-size:28px}
+  .floating-right:hover{transform:scale(1.08);box-shadow:0 20px 60px rgba(0,240,255,0.12)}
+
+  /* Modal (realistic banking popup) */
+  .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:4000;align-items:center;justify-content:center}
+  .modal{
+    width:92%;max-width:520px;background:linear-gradient(180deg,#0f0f12,#070708);border-radius:16px;padding:22px;border:2px solid rgba(0,240,255,0.12);
+    box-shadow:0 30px 90px rgba(0,0,0,0.7);
+    transform:translateY(40px) scale(.98);opacity:0;transition: all .28s cubic-bezier(.2,.9,.3,1);
+  }
+  .modal.show{transform:translateY(0) scale(1);opacity:1}
+  .modal h3{color:var(--neon-pink);text-align:center;margin-bottom:14px}
+  .bank-grid{display:grid;gap:8px}
+  .bank-grid p{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);color:#e8f9ff}
+  .bank-grid p strong{color:var(--neon-blue)}
+  .modal .actions{display:flex;gap:12px;justify-content:center;margin-top:16px}
+  .modal .btn-primary{padding:10px 20px;border-radius:40px;background:linear-gradient(90deg,var(--neon-pink),var(--neon-blue));color:#000;font-weight:900;border:none;cursor:pointer}
+  .modal .btn-ghost{padding:10px 18px;border-radius:40px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:#ddd;cursor:pointer}
+  .close-x{position:absolute;right:16px;top:12px;color:var(--neon-pink);font-weight:900;cursor:pointer}
+
+  /* small screens */
+  @media (max-width:720px){
+    .hero h2{font-size:2.2rem}
+    .card{width:92%}
+    .floating-left, .floating-right{width:56px;height:56px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <h1>MONEY.HEIST.V6.PRO</h1>
+    <div class="links">
+      <a href="#info">About</a>
+      <a href="#bots">Buy Bots</a>
+      <a href="#results">Results</a>
+      <a href="#payment">Payment</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="center">
+    <h2>MONEY.HEIST.V6.PRO</h2>
+    <p>PC BOT • MOBILE BOT • AI-POWERED TRADING — 24/7. Neon-speed execution, smart entries, killzones & news-aware.</p>
+    <button class="cta" onclick="document.querySelector('#bots').scrollIntoView({behavior:'smooth'});">GET STARTED</button>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="info">
+  <div class="wrap">
+    <h2 class="section-title">ABOUT MONEY.HEIST.V6.PRO</h2>
+
+    <div class="info-box">
+      <h3>📌 What the Bot Does</h3>
+      <p>
+        ✔ Trades 24/7 automatically<br>
+        ✔ Uses Killzones for best entries<br>
+        ✔ Avoids high-impact news events<br>
+        ✔ Works on PC & Mobile<br>
+        ✔ AI-powered smart entries<br>
+        ✔ Supports MT4 & MT5<br>
+        ✔ Minimum deposit R300<br>
+        ✔ Trades sessions<br>
+        ✔ Accuracy rate 100%<br>
+        ✔ Trusted — works on Android & iOS
+      </p>
+
+      <h3 style="margin-top:18px">📌 Recommended Broker</h3>
+      <div class="broker-box">
+        <strong>EXNESS</strong>
+        <div style="margin-top:8px">
+          <a href="https://one.exnessonelink.com/a/sgb3eifqtn?source=app&platform=mobile&pid=mobile_share" target="_blank" rel="noopener">
+            https://one.exnessonelink.com/a/sgb3eifqtn?source=app&platform=mobile&pid=mobile_share
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BOTS -->
+<section id="bots">
+  <div class="wrap">
+    <h2 class="section-title">BUY YOUR BOT</h2>
+    <div class="card-grid">
+
+      <!-- PC BOT -->
+      <div class="card">
+        <img src="https://i.pinimg.com/564x/72/2a/b3/722ab39e0f2211278d0cf410e12955d3.jpg" alt="PC BOT">
+        <h3>PC BOT</h3>
+        <p class="price">R1500</p>
+        <p>Full PC version — plug & play, runs on Windows, MT4/MT5 compatible.</p>
+        <button class="buy-btn" onclick="openModal('PC BOT', 1500)">Buy PC BOT</button>
+      </div>
+
+      <!-- MOBILE BOT -->
+      <div class="card">
+        <img src="https://i.pinimg.com/564x/c8/7f/d5/c87fd527b8e9f8fb1c9a53fde3c86b49.jpg" alt="MOBILE BOT">
+        <h3>MOBILE BOT</h3>
+        <p class="price">R800</p>
+        <p>Mobile version for Android & iOS — recommended for on-the-go trading alerts & execution.</p>
+        <button class="buy-btn" onclick="openModal('MOBILE BOT', 800)">Buy MOBILE BOT</button>
+      </div>
+
+      <!-- V6 PRO BOT -->
+      <div class="card">
+        <img src="https://i.pinimg.com/564x/89/8c/a2/898ca2eb79502c23d5649edd7e735a0b.jpg" alt="V6 PRO BOT">
+        <h3>V6 PRO BOT</h3>
+        <p class="price">R500</p>
+        <p>Compact V6 PRO — fast signals, ideal for testing and small accounts.</p>
+        <button class="buy-btn" onclick="openModal('V6 PRO BOT', 500)">Buy V6 PRO BOT</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="wrap">
+    <h2 class="section-title">RESULTS</h2>
+    <div class="results-grid">
+      <div class="result"><img src="https://i.pinimg.com/564x/ea/4d/c4/ea4dc452ba3e4a02c90357eb9c6dd0fe.jpg" alt="result1"></div>
+      <div class="result"><img src="https://i.pinimg.com/564x/df/b2/b3/dfb2b393c5c1dabc91855f9792353096.jpg" alt="result2"></div>
+      <div class="result"><img src="https://i.pinimg.com/564x/68/51/d0/6851d0950aec42354920e9c58e38364a.jpg" alt="result3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment">
+  <div class="wrap">
+    <h2 class="section-title">PAYMENT METHODS</h2>
+    <p style="margin-bottom:16px;color:#dfeeff">Choose your payment method below (links open official provider pages).</p>
+
+    <div class="payment-grid">
+      <div class="pay-card" onclick="window.open('https://www.standardbank.co.za/','_blank')">
+        <i class="fas fa-university"></i>
+        <div style="margin-top:8px">Standard Bank EFT</div>
+      </div>
+
+      <div class="pay-card" onclick="window.open('https://www.capitecbank.co.za/','_blank')">
+        <i class="fas fa-university"></i>
+        <div style="margin-top:8px">Capitec EFT</div>
+      </div>
+
+      <div class="pay-card" onclick="window.open('https://www.visa.co.za/','_blank')">
+        <i class="fab fa-cc-visa"></i>
+        <div style="margin-top:8px">Visa / Mastercard</div>
+      </div>
+
+      <div class="pay-card" onclick="window.open('https://www.paypal.com/','_blank')">
+        <i class="fab fa-paypal"></i>
+        <div style="margin-top:8px">PayPal</div>
+      </div>
+
+      <div class="pay-card" onclick="window.open('https://www.coindesk.com/','_blank')">
+        <i class="fab fa-bitcoin"></i>
+        <div style="margin-top:8px">Crypto (BTC/USDT)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Floating TikTok (bottom-left) -->
+<div class="floating-left" title="Follow on TikTok" onclick="window.open('https://www.tiktok.com/@tysonfxtth8','_blank')">
+  <i class="fab fa-tiktok"></i>
+</div>
+
+<!-- Floating WhatsApp (bottom-right) -->
+<div class="floating-right" title="Contact on WhatsApp" onclick="window.open('https://wa.me/27678482146','_blank')">
+  <i class="fab fa-whatsapp"></i>
+</div>
+
+<!-- REALISTIC BANK MODAL -->
+<div id="modalBackdrop" class="modal-backdrop" style="display:none;align-items:center;justify-content:center">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bankModalTitle">
+    <div class="close-x" onclick="closeModal()">✕</div>
+    <h3 id="bankModalTitle">Payment Details</h3>
+
+    <div style="margin:6px 0 16px 0;text-align:center;color:#cdeeff;font-weight:700" id="modalProductLabel">--</div>
+
+    <div class="bank-grid">
+      <p><strong>Amount:</strong> <span id="modalAmount">R0</span></p>
+      <p><strong>Bank Name:</strong> Standard Bank</p>
+      <p><strong>Branch Name:</strong> PROMENADE</p>
+      <p><strong>Branch Code:</strong> 6609</p>
+      <p><strong>Account Holder:</strong> MR TYRON TD SMITH</p>
+      <p><strong>Account Number:</strong> 10219184591</p>
+      <p><strong>Account Type:</strong> CURRENT</p>
+    </div>
+
+    <div style="text-align:center;margin-top:14px;color:#dfeeff">
+      After payment, please send proof via WhatsApp so we can process your order immediately.
+    </div>
+
+    <div class="actions" style="margin-top:18px;text-align:center">
+      <button class="btn-primary" onclick="openWhatsApp()">Send proof on WhatsApp</button>
+      <button class="btn-ghost" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // CARD reveal on scroll
+  const revealTargets = document.querySelectorAll('.card, .result');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('visible'); e.target.style.opacity=1; e.target.style.transform='translateY(0)'; }
+    });
+  }, {threshold:0.12});
+  revealTargets.forEach(t=>io.observe(t));
+
+  // Modal functions
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalAmountEl = document.getElementById('modalAmount');
+  const modalProductLabel = document.getElementById('modalProductLabel');
+
+  function openModal(productName, amount){
+    modalProductLabel.textContent = productName;
+    modalAmountEl.textContent = 'R' + Number(amount).toLocaleString();
+    modalBackdrop.style.display = 'flex';
+    // small delay for smooth pop-in
+    setTimeout(()=> document.querySelector('.modal').classList.add('show'), 20);
+  }
+
+  function closeModal(){
+    document.querySelector('.modal').classList.remove('show');
+    setTimeout(()=> modalBackdrop.style.display = 'none', 240);
+  }
+
+  function openWhatsApp(){
+    // prefill a message - user can edit
+    const product = modalProductLabel.textContent || '';
+    const amount = modalAmountEl.textContent || '';
+    const text = encodeURIComponent(`Hello Tyson, I paid ${amount} for ${product}. Here is my proof. Please confirm.`);
+    window.open('https://wa.me/27678482146?text=' + text, '_blank');
+  }
+
+  // close modal when clicking outside
+  modalBackdrop.addEventListener('click', (e)=>{
+    if(e.target === modalBackdrop) closeModal();
+  });
+
+  // ensure GET STARTED scrolls
+  document.querySelectorAll('.cta').forEach(el=>{
+    el.addEventListener('click', (ev)=>{
+      ev.preventDefault();
+      document.querySelector('#bots').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+</script>
+
+</body>
+</html>
